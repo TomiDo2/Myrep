@@ -13,4 +13,4 @@ def rle_encode(text):
     return code
 
 # text = "aaabbc"
-print(rle_encode("aaabbc"))
+print(rle_encode("abcdefgh"))
