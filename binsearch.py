@@ -93,6 +93,9 @@
 # print(binary_search([1, 2, 3, 4, 5, 8], 8))
 
 
+
+# #My code
+
 # def binary_search(nums, target) -> tuple[int, int]:
 #     #start = 0
 #     #end = len(nums) - 1
@@ -112,30 +115,81 @@
 # print(binary_search([1, 2, 3, 4, 5, 8], 8))
 
 
-
-
-
-
-def binary_search(nums, target, start=None, end=None) -> tuple[int, int]:
-    if start is None:
-        start = 0
-    if end is None:
-        end = len(nums)
+def binary_search(nums, target, offset = 0) -> int:
     
-    #end = len(nums)
-    mid =  (start + end)//2
-    #nnums = []
+    if len(nums) == 0:
+        return -1
+
+    mid =  len(nums)//2
+    nnums = []
 
     if nums[mid] == target:
-        return mid
-    elif target < nums[mid]:
-        end = mid
-        #nums[: mid]
+        return offset + mid
+    
+    if  target < nums[mid]:
+        nnums.extend(nums[:mid])
+        nums = nnums
     else:
-        start = mid + 1
-        #nums[mid: ]
-    if start - end:
-        return -1
-    print(start, end)
-    return binary_search(nums, target, start, end )
-print(binary_search([1, 2, 3, 4, 5, 8], 8, 0, 0))
+        nnums.extend(nums[mid+1: ])
+        offset += mid+1
+        nums = nnums
+    return binary_search(nums, target, offset)
+
+print(binary_search([1, 2, 3, 4, 5, 8], 5))
+
+
+
+
+# #working AI
+
+# def binary_search(nums, target):
+
+#     def search(low, high, comparisons, result):
+
+#         if low > high:
+#             return result, comparisons
+
+#         mid = (low + high) // 2
+#         comparisons += 1
+
+#         if nums[mid] == target:
+#             result = mid
+#             return search(low, mid - 1, comparisons, result)
+
+#         elif nums[mid] > target:
+#             return search(low, mid - 1, comparisons, result)
+
+#         else:
+#             return search(mid + 1, high, comparisons, result)
+
+#     return search(0, len(nums) - 1, 0, -1)
+
+# print(binary_search([1, 3, 3, 3, 4, 5], 3))
+
+
+
+
+
+# #with the help of ai fix no left most in case of replica
+
+# def binary_search(nums, target, start=None, end=None, comp = 0) -> int:
+#     if start is None:
+#         start = 0
+#     if end is None:
+#         end = len(nums)-1
+
+#     if start > end:
+#         return -1, comp
+    
+#     comp += 1
+#     mid =  (start + end)//2
+
+#     if nums[mid] == target:
+#         return mid, comp
+#     elif target < nums[mid]:
+#         end = mid - 1
+#     elif target > nums[mid]:
+#         start = mid + 1
+#     return binary_search(nums, target, start, end, comp)
+
+# print(binary_search([1, 3, 3, 3, 5, 8], 8))

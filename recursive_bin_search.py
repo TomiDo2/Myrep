@@ -16,9 +16,4 @@ def recursive_bin_search(nums, target, left = 0, right = None, index = -1, compa
         index = mid
         return recursive_bin_search(nums, target, left, mid - 1, index, comparison)
 
-    
-        
-
-
-print(recursive_bin_search([1, 3, 3, 3, 5, 8], 3))
-
+print(recursive_bin_search([1, 2, 3, 4, 5, 8], 3))

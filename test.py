@@ -3,6 +3,4 @@ def linear_search(num, target):
         if num[i] == target:
             return i
 
-
-
 print(linear_search([3,2,5,1,9,6,4], 4))
