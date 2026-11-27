@@ -15,4 +15,3 @@ def is_balanced(text) -> bool:
 
 
 print(is_balanced("(a + b) * [c - d]"))
-        
